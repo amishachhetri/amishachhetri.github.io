@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .call{position:fixed;z-index:45;right:max(3vw,16px);bottom:18px;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 20px 0 8px;border:1px solid var(--gold);border-radius:99px;background:var(--bg2);backdrop-filter:blur(8px);color:var(--ink);transition:opacity .4s}
 .call .dot{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;line-height:1}
 .call:hover .dot{background:var(--gold);color:var(--bg2)}
-.call.hide{opacity:0;pointer-events:none}
+.call.hide,.lift.shut~.call{opacity:0;pointer-events:none}
 @media(max-width:700px){.call{left:50%;right:auto;transform:translateX(-50%)}}
 .room{position:fixed;inset:56px 0 0 0;visibility:hidden;background:var(--bg);color:var(--ink)}
 .page{color:var(--ink)}
@@ -91,6 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .page h2{font-size:clamp(40px,4.6vw,64px)}
 .stand{font-family:var(--display);font-size:clamp(21px,1.9vw,25px);line-height:1.3;margin:18px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
 .body p{color:var(--body);max-width:60ch}
+.stand+.meta{border-top:0;padding-top:0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));margin:24px 0;border-top:1px solid var(--gold)}
 .facts div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
 .facts b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1}
@@ -114,11 +115,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cs ul{margin:0 0 14px;padding-left:18px}
 .cs li{margin:0 0 9px;color:var(--body);max-width:60ch}
 .cs li b{color:var(--ink);font-weight:600}
+.cs li a,.cs p a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:0 0 22px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .meta dt{font-size:12.5px;font-weight:600;color:var(--rose)}
 .meta dd{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));border-top:2px solid var(--gold);margin:0 0 8px}
 .stats div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.stats:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(26px,2.4vw,34px);line-height:1.05;color:var(--ink)}
 .stats span{display:block;margin-top:4px;font-size:13.5px;line-height:1.35;color:var(--soft)}
 .event{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);font-size:14.5px;color:var(--ink)!important}
@@ -205,11 +208,11 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
 .city{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
 .city svg{width:100%;height:100%;display:block}
 .lobby.zoom .city{transform:scale(9);opacity:.0;transition:transform 1.5s cubic-bezier(.7,0,.2,1),opacity 1s .5s}
-.ltext{position:absolute;left:max(4vw,16px);top:clamp(24px,7vh,80px);z-index:3;max-width:38vw;transition:opacity .6s}
+.ltext{position:absolute;left:max(4vw,16px);top:clamp(24px,7vh,80px);z-index:3;max-width:min(50vw,660px);transition:opacity .6s}
 .lobby.open .ltext{opacity:0;pointer-events:none}
 .ltext h1{font-size:clamp(58px,8.4vw,138px);line-height:.88;letter-spacing:-.035em}
 .ltext .sub{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(20px,1.8vw,26px);color:var(--gold);margin:16px 0 8px}
-.ltext p{color:var(--soft);max-width:34ch;font-size:15px}
+.ltext p{color:var(--body);max-width:52ch;font-size:16px;line-height:1.6;text-shadow:0 0 4px #0c0b0e,0 0 12px #0c0b0e,0 0 24px #0c0b0e}
 .enter{min-height:48px;margin-top:10px;padding:0 26px;border:1px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font-weight:500}
 .enter:hover{background:var(--gold);color:#111}
 .ebtns{display:flex;flex-wrap:wrap;gap:10px}
@@ -226,8 +229,8 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
   <div class="city" id="city"><svg id="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="New York skyline at night with a lit glass tower; its door leads inside"></svg></div>
   <div class="ltext">
     <h1>Amisha<br>Chhetri</h1>
-    <p class="sub">Experiences, produced. New York.</p>
-    <p>I design experiences people come back to: a weekly dance community I founded, a 107-person youth mental-health conference, a pop-up concept. Founder of Naach Columbus, consultant at Accenture Song. Every floor of this building is a project.</p>
+    <p class="sub">Experiences, produced.</p>
+    <p>I design experiences people come back to: a dance community I founded and grew from a one-off pop-up to (almost) every week, a 107-person youth mental-health conference, a pop-up concept. Founder of Naach Columbus, consultant at Accenture Song. Every floor of this building is a project.</p>
     <div class="ebtns"><button class="enter" id="enter">Step inside</button><button class="enter ghost" data-open="glance">Skip the tour</button></div>
   </div>
   <div class="tblock" aria-hidden="true"><b>The Venue</b><span>Front elevation</span><b>Drawn by</b><span>Amisha Chhetri</span><b>Location</b><span>New York</span></div>
@@ -261,7 +264,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
     <article class="page cs">
       <span class="kick">Floor one, the dance floor</span>
       <h2 class="nlogo"><img src="media/naach_logo.webp" alt="Naach Columbus" width="640" height="408"></h2>
-      <p class="stand">A social club that happens to be built around dance: a weekly Bollywood and Nepali workshop I founded, branded and grew into a recognized name in Columbus.</p>
+      <p class="stand">A social club that happens to be built around dance: a Bollywood and Nepali workshop I founded, branded and grew into a recognized name in Columbus.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Founder &amp; Marketing Director</dd></div>
         <div><dt>Timeline</dt><dd>May 2025 to present</dd></div>
@@ -275,13 +278,13 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <div><b>$660</b><span>raised for Nepal flood relief</span></div>
       </div>
       <h3>The challenge</h3>
-      <p>Columbus has a big, young Nepali and South Asian community, but nowhere regular to dance together. Most South Asian dance spaces were competitive teams or one-off cultural events. Neither was casual or beginner-friendly, and neither gave people a reason to come back every week. I wanted a room where someone who had never taken a dance class could show up alone, learn a routine and leave with new friends.</p>
+      <p>Columbus has a big, young Nepali and South Asian community, but nowhere regular to dance together. Most South Asian dance spaces were competitive teams or one-off cultural events. Neither was casual or beginner-friendly, and neither gave people a reason to keep coming back. I wanted a room where someone who had never taken a dance class could show up alone, learn a routine and leave with new friends.</p>
       <h3>The idea</h3>
-      <p>Make Naach feel like a social club, not a class. Every week has the same time, place and price, with a different guest choreographer. The fixed slot makes it easy to build a habit; the new choreographer gives people a reason to come back. Culturally rooted, high-energy, never intimidating.</p>
+      <p>Make Naach feel like a social club, not a class. Every session has the same time, place and price, with a different guest choreographer. The fixed slot makes it easy to build a habit; the new choreographer gives people a reason to come back. Culturally rooted, high-energy, never intimidating.</p>
       <h3>What I did</h3>
       <ul>
-        <li><b>Built the brand from zero.</b> A peacock-inspired identity in dark green, burnt orange and off-white, with a poster system that stays clean and recognizable week to week.</li>
-        <li><b>Ran a weekly content engine.</b> Six pieces a week around each workshop: a choreographer reveal ("Boarding Pass"), community carousels, FaceTime-style choreographer interviews, attendee compilations, countdown teasers and live Stories. Each had a hook, shot list and call to action, planned to work on both Instagram and TikTok.</li>
+        <li><b>Built the brand from zero.</b> A peacock-inspired identity in dark green, burnt orange and off-white, with a poster system that stays clean and recognizable from one workshop to the next.</li>
+        <li><b>Ran a content engine.</b> Six pieces around each workshop: a choreographer reveal ("Boarding Pass"), community carousels, FaceTime-style choreographer interviews, attendee compilations, countdown teasers and live Stories. Each had a hook, shot list and call to action, planned to work on both Instagram and TikTok.</li>
         <li><b>Made choreographers the draw.</b> I introduced each guest's personality before the event, so people knew who they were coming to see, even when the choreographer flew in from out of state.</li>
         <li><b>Systematized operations.</b> A fixed slot (Sundays at 5pm), ticketing through Pie, and a choreographer intake form due three weeks before teaching. </li>
         <li><b>Built and led a team.</b> I brought on Champa to own social and Niha to lead collaborations, which freed me to focus on strategy and partnerships.</li>
@@ -313,14 +316,14 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
       <h3>The arc</h3>
       <ol class="tl">
         <li><b>May 2025</b><span>First pop-up workshop.</span></li>
-        <li><b>2025</b><span>Moved to a fixed weekly Sunday slot with a new guest choreographer each week.</span></li>
+        <li><b>2025 to 2026</b><span>Grew from monthly to every two weeks to most weeks, always on Sundays and with a new guest choreographer each time.</span></li>
         <li><b>Dec 2025</b><span>Peak turnout of 21 dancers.</span></li>
         <li><b>2026</b><span>Partnerships with Dream Nepal, NAYMH and Columbus Writes; flood-relief fundraiser in September.</span></li>
         <li><b>Next</b><span>Handing Columbus to the team I built, and bringing Naach to New York.</span></li>
       </ol>
       <h3>What I learned</h3>
       <ul>
-        <li><b>Consistency beats novelty.</b> The same day, time and price every week did more for attendance than any single viral post.</li>
+        <li><b>Consistency beats novelty.</b> The same day, time and price every session did more for attendance than any single viral post.</li>
         <li><b>People come for the people.</b> Candid community content and choreographer personality outperformed polished promo graphics.</li>
         <li><b>Systems let a passion project scale.</b> Intake forms, a content calendar and clear team roles made growth possible.</li>
         <li><b>Community is the product.</b> Dance brought people the first time. Friendships brought them back.</li>
@@ -380,7 +383,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
 .book .bpage.blank{background:none;box-shadow:none}
 .bpage img,.bvp img{width:100%;height:100%;object-fit:cover;display:block}
 .bread{min-height:40px;padding:0 16px;border:0;border-radius:99px;background:#e9a43b;color:#15245f;font-weight:600;font-size:14px}
-.bview{position:absolute;inset:0;z-index:12;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:12px;padding:16px 16px 20px;background:#0b1438f2;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.bview{position:absolute;inset:0;z-index:12;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:12px;padding:16px 16px 20px;background:#0b1438;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .bview.on{opacity:1;visibility:inherit;transition:opacity .4s}
 .seatbtn{position:absolute;left:50%;top:69%;transform:translateX(-50%);z-index:5;display:grid;justify-items:center;gap:2px;padding:12px 26px;border:0;border-radius:99px;background:#e9a43b;color:#15245f;box-shadow:0 10px 30px #0008;animation:seatp 2.2s ease-in-out infinite;white-space:nowrap}
 .seatbtn b{font-size:17px;font-weight:600}.seatbtn small{font-size:12px;font-weight:500;opacity:.8}
@@ -392,7 +395,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
 .seatinv i{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e9a43b;color:#15245f;font-style:normal;font-size:20px;transition:transform .3s}
 .seatinv:hover i{transform:translateX(4px)}
 @media(prefers-reduced-motion:reduce){.seatbtn{animation:none}}
-.cday{position:absolute;inset:0;z-index:13;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:16px;background:#0b1438f5;color:#f7efe2;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;font-family:"Inter Tight",system-ui,sans-serif}
+.cday{position:absolute;inset:0;z-index:13;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:16px;background:#0b1438;color:#f7efe2;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;font-family:"Inter Tight",system-ui,sans-serif}
 .cday.on{opacity:1;visibility:inherit;transition:opacity .4s}
 .cdtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .cdsteps{display:flex;gap:4px;padding:4px;border-radius:99px;background:#ffffff14}
@@ -488,7 +491,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <div><b>18</b><span>volunteers coordinated</span></div>
         <div><b>5</b><span>breakouts run at once</span></div>
       </div>
-      <p class="event">Saturday, December 5, 2026 · 9:30am to 4pm · Whitehall Shine Bright at Capital One, 4580 E Broad St, Columbus, Ohio</p>
+      <p class="event">Saturday, December 5, 2026 · Doors and chiya 9am, program 10am to 4pm · Whitehall Shine Bright at Capital One, 4580 E Broad St, Columbus, Ohio</p>
       <button class="seatinv" data-seat><span>Take your seat at the conference</span><small>Check in, ask a question, hang a prayer flag · 1 min</small><i aria-hidden="true">→</i></button>
       <h3>The challenge</h3>
       <p>NAYMH (New American Youth Mental Health) is a volunteer, Bhutanese-led youth group working to break the stigma around mental health in immigrant and refugee communities, where trauma and suicidal ideation are often met with silence. The mission was strong, but its public presence was not: the old WordPress site had placeholder sections, a phone line nobody staffed, and copy that framed NAYMH as a one-time event instead of a movement. The conference had its own hard job: make a heavy topic feel welcoming to teens, parents, elders and clinicians, many talking about mental health in public for the first time.</p>
@@ -500,7 +503,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <li>Planned the 2026 Annual Conference end to end on a $12K budget, funded in part by a Columbus Foundation grant.</li>
         <li>Coordinated 18 volunteers across check-in, room flips, tabling and the five breakout rooms.</li>
         <li>Secured Capital One as the venue and booked catering from Durbar and Khaja Ghar.</li>
-        <li>Brought in tabling partners: Mental Health America, the Franklin County Suicide Prevention Coalition and the Bhutanese Community of Central Ohio.</li>
+        <li>Brought in tabling partners: Mental Health America of Ohio (MHA Ohio), the Franklin County Suicide Prevention Coalition and the Bhutanese Community of Central Ohio.</li>
       </ul>
       <p class="sub">MC and attendee experience</p>
       <ul>
@@ -510,7 +513,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
       <p class="sub">Conference booklet, 28 pages in Canva (read it on the stage)</p>
       <ul>
         <li>Built it as a working tool, not just a program. The day ran in two arcs, "Support from Within" (family and community) and "Support Around Us" (clinicians, schools, youth programs), and the booklet follows the same split.</li>
-        <li>Designed "Take this home" tools for that night: school checkpoints for K to 8, an Ask-Listen-Connect suicide prevention guide, a grounding exercise, plain-language therapy explainers and questions for a first therapy visit.</li>
+        <li>Designed "Take this home" tools for after the conference: school checkpoints for K to 8, an Ask-Listen-Connect suicide prevention guide, a grounding exercise, plain-language therapy explainers and questions for a first therapy visit.</li>
         <li>Made it interactive with panel question cards, a reflection page and a commitment card handed to a youth leader on the way out, plus crisis resources, partners and full speaker bios.</li>
         <li>Matched NAYMH's logo and brand: navy, cream and gold, with a prayer-flag garland chosen to signal Nepal, peace and prayer, so it felt culturally rooted and calm instead of clinical.</li>
       </ul>
@@ -530,7 +533,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <li>107 attendees at NAYMH's 2026 Annual Conference, co-hosted with BCCO.</li>
         <li>About 30 speakers, panelists and facilitators: 4 keynotes, an intergenerational suicide prevention workshop, a 5-person clinical panel including Nationwide Children's psychiatry and psychology, and research teams from Lehigh and Denison.</li>
         <li>5 simultaneous breakouts: cultural yoga, suicide prevention, developmental disability support for families, self-compassion and a youth-led HEAL session.</li>
-        <li>7 community organizations tabling, plus partners including MHA Ohio, the Franklin County Suicide Prevention Coalition, BCCPA, Lehigh, Denison and Cardinal Health APAN.</li>
+        <li>7 community organizations tabling, plus partners including MHA Ohio, the Franklin County Suicide Prevention Coalition, the Bhutanese Community of Central Pennsylvania (BCCPA), Lehigh, Denison and Cardinal Health APAN.</li>
         <li>$12K budget, 18 volunteers and catering from Durbar and Khaja Ghar at a Capital One venue, with support from a Columbus Foundation grant.</li>
         <li>A new website, <a href="https://naymh.org/" target="_blank" rel="noopener">naymh.org</a>, live since July 9, 2026.</li>
       </ul>
@@ -797,7 +800,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
           <tr class="tot"><td>Total</td><td>About $235K to $445K</td></tr>
         </tbody>
       </table>
-      <p class="note">A planning estimate for a concept, not a quote. Rent is based on SoHo pop-up spaces listed at roughly $5K to $20K a day.</p>
+      <p class="note">A planning estimate for a concept, not a quote. Rent is based on SoHo pop-up spaces estimated at about $5K to $10K a day.</p>
       <h3>How I'd measure it</h3>
       <p>Reservation fill rate and walk-up line, dwell time, kind notes exchanged, #RareAdvent posts and reach, email and SMS sign-ups, calendar sell-through, and post-visit sentiment.</p>
       <h3>Results</h3>
@@ -920,7 +923,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
       <p class="stand">A Gen Z party card game I designed, handwrote on 240 cards, and playtested at a game night I hosted. Spill the tea, or take a penalty.</p>
       <dl class="meta">
         <div><dt>Role</dt><dd>Creator: concept, card writing, physical production, playtest host, visual design</dd></div>
-        <div><dt>Timeline</dt><dd>September 2024 to February 2025</dd></div>
+        <div><dt>Timeline</dt><dd>April 2024 to February 2025</dd></div>
         <div><dt>Team</dt><dd>Solo, self-initiated</dd></div>
         <div><dt>Tools</dt><dd>Cardstock and pens for the prototype, Partiful for the invite, Canva for the designed cards</dd></div>
       </dl>
@@ -978,7 +981,6 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <li><b>Watching beats asking.</b> The cards people skipped or laughed at told me more than a survey would.</li>
         <li><b>Finish the last mile.</b> Next: finish the designs, a print run, then a launch.</li>
       </ul>
-      <p class="note">Most prompts in the interactive deck are samples written for this page; the truth-or-dare and work-from-home cards come from the real deck.</p>
     </article>
     <div class="scene tabletop">
       <div class="dealt" id="dealt"><div class="in"><div class="back">Spill the Drink</div><div class="face"><span class="cat" id="cat"></span><span class="q" id="q"></span><i>Spill the Drink</i></div></div></div>
@@ -1022,7 +1024,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <h2>Hi, I'm Amisha.</h2>
         <div class="body">
           <p>I'm the founder of Naach Columbus and a consultant at Accenture Song, where I've spent four years leading AI messaging, brand and digital experience work across Fortune 500, nonprofit and community organizations.</p>
-          <p>Outside of work, I build rooms people come back to: a dance community in Columbus, a youth mental-health conference, and a game night that turned into a product. I'm a Bucknell alum, one of Bucknell's 30 Under 30 (Artistic Visionary, 2026), and I speak English, Nepali and Hindi.</p>
+          <p>Outside of work, I build rooms people come back to: a dance community in Columbus, a youth mental-health conference, and a party card game I'm getting ready to launch. I'm a Bucknell alum, one of Bucknell's 30 Under 30 (Artistic Visionary, 2026), and I speak English, Nepali and Hindi.</p>
         </div>
         <p class="seek"><b>Looking for</b> experiential marketing, brand activation and community roles in New York: brand experiences, events and activations, community and partnerships.</p>
       </div>
@@ -1032,7 +1034,7 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
         <span class="kick">Experience</span>
         <div class="xp">
           <div><b>Accenture Song</b><small>Consultant · Aug 2022 to present</small><p>Led AI messaging strategy for global AI adoption across Global Procurement. Led a brand refresh for The Women's Center, strengthening engagement for 3,000+ community members. Facilitated a six-week design thinking and leadership program for 21 students, with 95% satisfaction.</p></div>
-          <div><b>Naach Columbus</b><small>Founder &amp; Marketing Director · May 2025 to present</small><p>Founded and grew a weekly Bollywood and Nepali dance workshop: 22 workshops, 109 dancers, 58% of attendance from returning dancers, $660 raised for Nepal flood relief.</p></div>
+          <div><b>Naach Columbus</b><small>Founder &amp; Marketing Director · May 2025 to present</small><p>Founded a Bollywood and Nepali dance workshop and grew it from a one-off pop-up to most weeks: 22 workshops, 109 dancers, 58% of attendance from returning dancers, $660 raised for Nepal flood relief.</p></div>
           <div><b>NAYMH</b><small>Website Designer, Conference Planner &amp; Co-MC · Dec 2025 to present</small><p>Designed and launched naymh.org, then planned and co-hosted the 2026 youth mental-health conference: 107 attendees, a $12K budget, 18 volunteers, 5 simultaneous breakouts.</p></div>
           <div><b>Deloitte</b><small>GPS Summer Scholar · June 2021</small><p>Built a marketing strategy and redesigned website wireframes, lifting social engagement 15%, and supported operations for a 400+ attendee conference.</p></div>
           <div><b>Bucknell University</b><small>B.A. Markets, Innovation &amp; Design · 2018 to 2022</small><p>Concentration in design thinking, minor in computer science.</p></div>
@@ -1115,8 +1117,8 @@ table.est tr.tot td{font-weight:600;color:var(--ink);border-bottom:2px solid var
   <button class="ovx" data-close>Close</button>
   <div class="gl-h"><img src="media/headshot.webp" alt="Amisha Chhetri"><div><h2>Amisha Chhetri</h2><p>Founder of Naach Columbus and a consultant at Accenture Song. I design rooms, brands and communities people come back to, and I'm looking for experiential, brand activation and community roles in New York.</p></div></div>
   <div class="gl-list">
-    <button data-f="1"><span class="n">1</span><span><b>Naach Columbus</b><small>Founder &amp; Marketing Director · 2025 to present</small></span><em>58% of attendance from returning dancers, 22 workshops</em></button>
-    <button data-f="2"><span class="n">2</span><span><b>NAYMH conference</b><small>Conference planner, co-MC &amp; website designer · 2025 to 2026</small></span><em>107 attendees, a $12K budget, 18 volunteers</em></button>
+    <button data-f="1"><span class="n">1</span><span><b>Naach Columbus</b><small>Founder &amp; Marketing Director · May 2025 to present</small></span><em>58% of attendance from returning dancers, 22 workshops</em></button>
+    <button data-f="2"><span class="n">2</span><span><b>NAYMH conference</b><small>Conference planner, co-MC &amp; website designer · Dec 2025 to present</small></span><em>107 attendees, a $12K budget, 18 volunteers</em></button>
     <button data-f="3"><span class="n">3</span><span><b>Rare Beauty: Beyond the Unboxing</b><small>Brand concept · product, campaign and pop-up</small></span><em>A six-room SoHo pop-up, staffed and budgeted</em></button>
     <button data-f="4"><span class="n">4</span><span><b>Spill the Drink</b><small>Creator · party card game</small></span><em>240 handwritten cards, playtested with 18 players</em></button>
     <button data-f="5"><span class="n">R</span><span><b>About me</b><small>Experience, skills and contact</small></span><em>Accenture Song · Deloitte 400+ attendee conference · 30 Under 30</em></button>
